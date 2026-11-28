@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="tawfiq_bg_charcoal">#0B0F14</color>
+    <color name="tawfiq_surface">#121820</color>
+    <color name="tawfiq_accent_cyan">#06B6D4</color>
+    <color name="tawfiq_accent_blue">#2563EB</color>
+</resources>

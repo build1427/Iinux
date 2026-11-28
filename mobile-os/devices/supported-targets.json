@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "2.0.0",
+  "product": "TAWFIQ Mobile Linux OS",
+  "statusScale": [
+    "Fully supported and tested",
+    "Partially supported",
+    "Experimental",
+    "Unsupported",
+    "Not yet verified"
+  ],
+  "policy": "Prioritize Calls, SIM, SMS, Mobile Data, Camera, Audio, and Battery/Thermal before security tools. Do not assume Android vendor HALs work on Linux.",
+  "targets": [
+    {
+      "codename": "enchilada",
+      "device": "OnePlus 6",
+      "soc": "Qualcomm SDM845",
+      "nativePortStatus": "Partially supported",
+      "distroBase": "postmarketOS Mainline (Phosh / Wayland)",
+      "kernelPackage": "linux-postmarketos-qcom-sdm845",
+      "dtb": "qcom/sdm845-oneplus-enchilada.dtb",
+      "smartphoneMatrix": {
+        "voiceCalls": "Partially supported",
+        "simManagement": "Fully supported and tested",
+        "smsMessaging": "Fully supported and tested",
+        "mobileInternet": "Partially supported",
+        "cameras": "Experimental",
+        "gpsLocation": "Partially supported",
+        "wifiBluetooth": "Fully supported and tested",
+        "audioMicSpeakers": "Partially supported",
+        "batteryCharging": "Partially supported",
+        "touchscreenRotation": "Fully supported and tested",
+        "screenLockEncryption": "Fully supported and tested",
+        "biometrics": "Unsupported",
+        "usbConnectivity": "Fully supported and tested",
+        "powerThermal": "Partially supported"
+      },
+      "rollbackPartitions": ["persist", "modemst1", "modemst2", "boot_a", "boot_b", "dtbo_a", "vbmeta_a"]
+    },
+    {
+      "codename": "beryllium",
+      "device": "Xiaomi POCO F1",
+      "soc": "Qualcomm SDM845",
+      "nativePortStatus": "Partially supported",
+      "distroBase": "postmarketOS Mainline / Ubuntu Touch",
+      "kernelPackage": "linux-postmarketos-qcom-sdm845",
+      "dtb": "qcom/sdm845-xiaomi-beryllium.dtb",
+      "smartphoneMatrix": {
+        "voiceCalls": "Partially supported",
+        "simManagement": "Fully supported and tested",
+        "smsMessaging": "Fully supported and tested",
+        "mobileInternet": "Partially supported",
+        "cameras": "Partially supported",
+        "gpsLocation": "Partially supported",
+        "wifiBluetooth": "Fully supported and tested",
+        "audioMicSpeakers": "Partially supported",
+        "batteryCharging": "Partially supported",
+        "touchscreenRotation": "Fully supported and tested",
+        "screenLockEncryption": "Fully supported and tested",
+        "biometrics": "Unsupported",
+        "usbConnectivity": "Fully supported and tested",
+        "powerThermal": "Partially supported"
+      },
+      "rollbackPartitions": ["persist", "efs", "boot", "dtbo", "vbmeta"]
+    },
+    {
+      "codename": "guacamole",
+      "device": "OnePlus 7 Pro",
+      "soc": "Qualcomm SM8150",
+      "nativePortStatus": "Experimental",
+      "distroBase": "postmarketOS Testing (Experimental)",
+      "kernelPackage": "linux-postmarketos-qcom-sm8150 (testing)",
+      "dtb": "qcom/sm8150-oneplus-guacamole.dtb",
+      "smartphoneMatrix": {
+        "voiceCalls": "Experimental",
+        "simManagement": "Experimental",
+        "smsMessaging": "Experimental",
+        "mobileInternet": "Experimental",
+        "cameras": "Unsupported",
+        "gpsLocation": "Not yet verified",
+        "wifiBluetooth": "Partially supported",
+        "audioMicSpeakers": "Experimental",
+        "batteryCharging": "Partially supported",
+        "touchscreenRotation": "Experimental",
+        "screenLockEncryption": "Partially supported",
+        "biometrics": "Unsupported",
+        "usbConnectivity": "Experimental",
+        "powerThermal": "Experimental"
+      },
+      "rollbackPartitions": ["persist", "modemst1", "modemst2", "boot_a", "dtbo_a", "vbmeta_a"]
+    },
+    {
+      "codename": "panther",
+      "device": "Google Pixel 7",
+      "soc": "Google Tensor G2",
+      "nativePortStatus": "Unsupported",
+      "distroBase": null,
+      "kernelPackage": null,
+      "dtb": null,
+      "smartphoneMatrix": {
+        "voiceCalls": "Unsupported",
+        "simManagement": "Unsupported",
+        "smsMessaging": "Unsupported",
+        "mobileInternet": "Unsupported",
+        "cameras": "Unsupported",
+        "gpsLocation": "Unsupported",
+        "wifiBluetooth": "Unsupported",
+        "audioMicSpeakers": "Unsupported",
+        "batteryCharging": "Not yet verified",
+        "touchscreenRotation": "Unsupported",
+        "screenLockEncryption": "Not yet verified",
+        "biometrics": "Unsupported",
+        "usbConnectivity": "Not yet verified",
+        "powerThermal": "Unsupported"
+      },
+      "rollbackPartitions": ["Keep stock Android — use TAWFIQ Android App (Mode A Rootless)"]
+    }
+  ]
+}

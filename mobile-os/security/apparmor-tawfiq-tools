@@ -1,0 +1,27 @@
+#include <tunables/global>
+
+# AppArmor confinement profile for TAWFIQ Kali diagnostic tool wrappers
+profile tawfiq-tools /usr/local/libexec/tawfiq-* {
+  #include <abstractions/base>
+  #include <abstractions/nameservice>
+
+  capability net_raw,
+  capability net_admin,
+
+  /usr/bin/nmap ix,
+  /usr/bin/tshark ix,
+  /usr/sbin/iw ix,
+  /usr/bin/ss ix,
+  /usr/bin/ssh ix,
+
+  /home/tawfiq/captures/ rw,
+  /home/tawfiq/captures/** rw,
+  /sys/class/net/** r,
+  /proc/net/** r,
+
+  # Deny direct raw block-device / partition writes from diagnostic tools
+  deny /dev/block/** w,
+  deny /dev/mmcblk* w,
+  deny /dev/sd* w,
+  deny /boot/** w,
+}

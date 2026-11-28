@@ -1,0 +1,14 @@
+# /etc/sudoers.d/tawfiq
+# Least-privilege sudo configuration for primary non-root mobile user `tawfiq`.
+# Interactive password prompt enforced by default; never grant passwordless ALL.
+
+Defaults env_reset
+Defaults timestamp_timeout=5
+Defaults use_pty
+
+# Allow normal password-authenticated sudo for members of sudo/wheel
+tawfiq ALL=(ALL:ALL) ALL
+
+# Restrict passwordless invocation strictly to read-only power/network status probes
+Cmnd_Alias TAWFIQ_SAFE_PROBES = /usr/bin/upower -d, /usr/bin/nmcli -t device status, /usr/bin/rfkill list
+tawfiq ALL=(root) NOPASSWD: TAWFIQ_SAFE_PROBES

@@ -1,0 +1,27 @@
+#!/bin/sh
+
+##############################################################################
+# TAWFIQ Gradle Wrapper bootstrap script (POSIX)
+# Note: Requires gradle-wrapper.jar (generated via `gradle wrapper` or
+# automatically by Android Studio on project sync).
+##############################################################################
+
+APP_HOME=$(cd "$(dirname "$0")" && pwd)
+WRAPPER_JAR="$APP_HOME/gradle/wrapper/gradle-wrapper.jar"
+
+if [ ! -f "$WRAPPER_JAR" ]; then
+  if command -v gradle >/dev/null 2>&1; then
+    exec gradle "$@"
+  else
+    echo "ERROR: gradle-wrapper.jar not found and system 'gradle' is unavailable."
+    echo "Open android/ in Android Studio or run 'gradle wrapper --gradle-version 8.9' locally."
+    exit 1
+  fi
+fi
+
+JAVACMD="java"
+if [ -n "$JAVA_HOME" ]; then
+  JAVACMD="$JAVA_HOME/bin/java"
+fi
+
+exec "$JAVACMD" -Xmx2048m -jar "$WRAPPER_JAR" "$@"

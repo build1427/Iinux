@@ -1,0 +1,29 @@
+[Unit]
+Description=TAWFIQ Mobile Linux OS Shell (Phosh Wayland Session)
+Documentation=https://gitlab.gnome.org/World/Phosh/phosh
+After=systemd-user-sessions.service NetworkManager.service upower.service bluetooth.service iio-sensor-proxy.service
+Wants=NetworkManager.service upower.service iio-sensor-proxy.service ModemManager.service
+
+[Service]
+Type=simple
+User=tawfiq
+Group=tawfiq
+PAMName=login
+WorkingDirectory=/home/tawfiq
+Environment=XDG_SESSION_TYPE=wayland
+Environment=XDG_CURRENT_DESKTOP=Phosh:GNOME
+Environment=MOZ_ENABLE_WAYLAND=1
+Environment=QT_QPA_PLATFORM=wayland
+Environment=TAWFIQ_PROFILE=mobile-touch
+ExecStart=/usr/bin/phoc -C /etc/tawfiq/phoc.ini -E /usr/libexec/phosh
+Restart=on-failure
+RestartSec=3
+
+# Harden mobile shell unit while permitting standard user session capabilities
+NoNewPrivileges=no
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=/home/tawfiq /run/user /var/log/tawfiq
+
+[Install]
+WantedBy=graphical.target

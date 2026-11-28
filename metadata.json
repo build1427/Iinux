@@ -1,0 +1,6 @@
+{
+  "name": "TAWFIQ",
+  "description": "Production-oriented Android application (Kotlin, Jetpack Compose, MVVM, Room, WorkManager) for managing Rootless Kali Linux via Termux/KeX, assessing Rooted NetHunter compatibility, and planning device-specific native Linux OS ports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

@@ -1,0 +1,20 @@
+[Unit]
+Description=TAWFIQ Mobile Telephony, SIM, SMS & GNSS Stack
+After=ModemManager.service NetworkManager.service pipewire.service
+Requires=ModemManager.service
+Wants=geoclue.service
+
+[Service]
+Type=simple
+User=tawfiq
+Group=tawfiq
+Environment=XDG_CURRENT_DESKTOP=Phosh:GNOME
+ExecStartPre=/usr/local/bin/tawfiq-modem-check.sh --non-destructive
+ExecStart=/usr/bin/calls --daemon
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=graphical-session.target
